@@ -8,5 +8,10 @@ set_node_timezone_to_utc
 export NODE_ENV="test"
 
 step_start "Test mutation"
-bunx fallow mutation --all --allow-dirty --config bgord-scripts/templates/fallow-mutation.json "$@"
+if test -f "tests/mutation-verdicts.json"
+then
+  bunx fallow mutation --all --allow-dirty --config bgord-scripts/templates/fallow-mutation.json --verdicts tests/mutation-verdicts.json "$@"
+else
+  bunx fallow mutation --all --allow-dirty --config bgord-scripts/templates/fallow-mutation.json "$@"
+fi
 step_end "Test mutation"
