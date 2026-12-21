@@ -4,6 +4,7 @@ useDefault = true
 [allowlist]
 description = "Global allowlist for development files"
 paths = [
-  '''tests/mocks'''
+  '''tests/mocks''',
+  '''tests/mutation-verdicts.json'''
 ]
 regexes = ['''abcdef123456''']
