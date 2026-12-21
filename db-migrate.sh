@@ -6,5 +6,5 @@ setup_base_config
 ensure_drizzle_set_up
 
 step_start "DB migrate"
-bunx drizzle-kit migrate --config bgord-scripts/templates/drizzle.config.ts
+bun bgord-scripts/db-migrate.ts
 step_end "DB migrate"
