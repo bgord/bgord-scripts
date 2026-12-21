@@ -9,6 +9,7 @@ step_start "Deps ensure"
 check_if_package_installed "@biomejs/biome"
 check_if_package_installed "@types/bun"
 check_if_package_installed "fallow"
+check_if_package_installed "fallow-type-aware"
 check_if_package_installed "lefthook"
 check_if_package_installed "typescript"
 
