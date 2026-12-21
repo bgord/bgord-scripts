@@ -22,6 +22,7 @@
     "publint",
     "drizzle-kit"
   ],
+  "ignoreBinaries": ["clamscan"],
   "entry": [
     "index.ts",
     "app/**/*.ts",
