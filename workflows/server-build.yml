@@ -38,10 +38,6 @@ jobs:
         with:
           bun-version: 1.5.0
 
-      - name: Install node-gyp
-        if: ${{ steps.detect.outputs.present == 'true' }}
-        run: bun add -g node-gyp
-
       - name: Bun install
         if: ${{ steps.detect.outputs.present == 'true' }}
         run: bun install --exact --frozen-lockfile --no-summary
