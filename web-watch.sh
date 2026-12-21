@@ -16,5 +16,6 @@ bun build ./web/entry-client.tsx \
   --target browser \
   --splitting \
   --sourcemap \
+  --development \
   --watch
 step_end "Web watch"
