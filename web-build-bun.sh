@@ -22,6 +22,5 @@ bun build web/entry-client.tsx \
   --outdir ./public \
   --target browser \
   --splitting \
-  "${COVERAGE_FLAGS[@]}" \
-  --define process.env.NODE_ENV=\"production\"
+  "${COVERAGE_FLAGS[@]}"
 step_end "Web build bun"
