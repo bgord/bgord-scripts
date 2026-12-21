@@ -7,8 +7,6 @@ check_if_file_exists "package.json"
 
 step_start "Deps ensure"
 check_if_package_installed "@biomejs/biome"
-check_if_package_installed "@stryker-mutator/core"
-check_if_package_installed "@stryker-mutator/typescript-checker"
 check_if_package_installed "@types/bun"
 check_if_package_installed "fallow"
 check_if_package_installed "lefthook"
