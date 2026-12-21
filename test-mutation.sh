@@ -7,6 +7,11 @@ set_node_timezone_to_utc
 
 export NODE_ENV="test"
 
+if test -f "tests/_setup.ts"
+then
+  export BUN_OPTIONS="--config=bgord-scripts/templates/bunfig-test-setup.toml"
+fi
+
 step_start "Test mutation"
 if test -f "tests/mutation-verdicts.json"
 then
