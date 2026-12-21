@@ -14,8 +14,6 @@
     "@bgord/tools",
     "@fullhuman/postcss-purgecss",
     "@happy-dom/global-registrator",
-    "@stryker-mutator/core",
-    "@stryker-mutator/typescript-checker",
     "fallow",
     "fallow-type-aware",
     "hono",

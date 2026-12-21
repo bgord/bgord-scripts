@@ -28,7 +28,6 @@ BUN_FMT_IGNORE=(
   --ignore-pattern="**/public/**"
   --ignore-pattern="**/tmp/**"
   --ignore-pattern="**/bgord-scripts/**"
-  --ignore-pattern="**/.stryker-tmp/**"
   --ignore-pattern="**/reports/**"
   --ignore-pattern="*.md"
   --ignore-pattern="*.mdx"
