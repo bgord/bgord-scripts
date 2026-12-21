@@ -109,15 +109,6 @@ jobs:
           ENV_TEST: ${{ secrets.ENV_TEST }}
         run: echo "${ENV_TEST}" > .env.test
 
-      - name: Cache TS buildinfo
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            **/*.tsbuildinfo
-          key: tsbuildinfo-${{ runner.os }}-${{ hashFiles('tsconfig*.json') }}
-          restore-keys: |
-            tsbuildinfo-${{ runner.os }}-
-
       - name: Cache ShellCheck
         id: sc-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
