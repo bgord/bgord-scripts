@@ -1,8 +1,8 @@
 import path from "node:path";
-import { API } from "typescript/unstable/async";
+import { API } from "typescript/async";
 
 const api = new API();
-const snapshot = await api.updateSnapshot({ openProjects: [path.resolve("tsconfig.json")] });
+const snapshot = await api.createSnapshot({ openProjects: [path.resolve("tsconfig.json")] });
 
 let count = 0;
 
