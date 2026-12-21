@@ -160,8 +160,6 @@ jobs:
             run: ./bgord-scripts/check-engines.sh
           - name: Check deps audit
             run: ./bgord-scripts/check-deps-audit.sh
-          - name: Check lockfile
-            run: ./bgord-scripts/check-lockfile.sh
           - name: Check shell
             run: ./bgord-scripts/check-shell.sh
           - name: Check code

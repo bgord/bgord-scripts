@@ -28,7 +28,6 @@
     "gzip-cli",
     "hono",
     "lightningcss-cli",
-    "lockfile-lint",
     "nodemailer",
     "actions-up",
     "valibot",
