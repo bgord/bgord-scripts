@@ -13,6 +13,8 @@ pre-push:
       run: ./bgord-scripts/check-drift.sh
     check-deps-pin:
       run: ./bgord-scripts/check-deps-pin.sh
+    check-lockfile:
+      run: ./bgord-scripts/check-lockfile.sh
     check-boundaries:
       run: ./bgord-scripts/check-boundaries.sh
     check-deps-ensure:
