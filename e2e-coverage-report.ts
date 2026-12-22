@@ -1,18 +1,17 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
+import { SourceMap } from "node:module";
 
 const RAW_DIR = "reports/e2e-coverage-raw";
 const THRESHOLD = 99.5;
-const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 const IGNORE_NEXT = /\/\*\s*v8 ignore next(?:\s+(\d+))?\s*\*\//;
 
 type V8Range = { startOffset: number; endOffset: number; count: number };
-type V8Entry = { url: string; functions: Array<{ ranges: Array<V8Range> }> };
-type SourceMap = { sources: Array<string>; sourcesContent: Array<string>; mappings: string };
+type V8Entry = { url: string; functions: { ranges: V8Range[] }[] };
 
 const bundles = new Map<string, { code: string; executed: Uint8Array }>();
 
 for (const file of await readdir(RAW_DIR)) {
-  const entries: Array<V8Entry> = JSON.parse(await readFile(`${RAW_DIR}/${file}`, "utf8"));
+  const entries: V8Entry[] = await Bun.file(`${RAW_DIR}/${file}`).json();
 
   for (const entry of entries) {
     const pathname = URL.parse(entry.url)?.pathname ?? "";
@@ -20,11 +19,12 @@ for (const file of await readdir(RAW_DIR)) {
 
     const path = pathname.slice(1);
     if (!bundles.has(path)) {
-      const code = await readFile(path, "utf8");
+      const code = await Bun.file(path).text();
       bundles.set(path, { code, executed: new Uint8Array(code.length) });
     }
     const bundle = bundles.get(path)!;
 
+    // Nested ranges come after the enclosing ones, so they overwrite their counts
     const counts = new Int32Array(bundle.code.length);
     const ranges = entry.functions
       .flatMap((fn) => fn.ranges)
@@ -34,69 +34,49 @@ for (const file of await readdir(RAW_DIR)) {
   }
 }
 
-function decodeSegment(segment: string): Array<number> {
-  const fields: Array<number> = [];
-  let value = 0;
-  let shift = 0;
-
-  for (const char of segment) {
-    const digit = BASE64.indexOf(char);
-    value += (digit & 31) << shift;
-    if (digit & 32) shift += 5;
-    else {
-      fields.push(value & 1 ? -(value >>> 1) : value >>> 1);
-      value = 0;
-      shift = 0;
-    }
-  }
-  return fields;
-}
-
 function ignoredLines(content: string): Set<number> {
   const ignored = new Set<number>();
-  content.split("\n").forEach((line, index) => {
-    const match = IGNORE_NEXT.exec(line);
-    if (!match) return;
-    for (let next = 1; next <= Number(match[1] ?? 1); next++) ignored.add(index + 1 + next);
-  });
+
+  for (const [line, text] of content.split("\n").entries()) {
+    const match = IGNORE_NEXT.exec(text);
+    if (!match) continue;
+    for (let next = 1; next <= Number(match[1] ?? 1); next++) ignored.add(line + next);
+  }
   return ignored;
 }
 
 const lines = new Map<string, boolean>();
 
 for (const [path, bundle] of bundles) {
-  const map: SourceMap = JSON.parse(await readFile(`${path}.map`, "utf8"));
-  const sourcePaths = map.sources.map((source) => source.replace(/^(\.\.\/)+/, ""));
-  const ignored = map.sourcesContent.map((content) => ignoredLines(content ?? ""));
+  const map = new SourceMap(await Bun.file(`${path}.map`).json());
+  const { sources, sourcesContent } = map.payload;
+  const ignored = new Map(sources.map((source, index) => [source, ignoredLines(sourcesContent[index] ?? "")]));
 
-  const lineStarts = [0];
-  for (let offset = 0; offset < bundle.code.length; offset++) {
-    if (bundle.code[offset] === "\n") lineStarts.push(offset + 1);
-  }
+  let lineStart = 0;
 
-  let sourceIndex = 0;
-  let sourceLine = 0;
+  for (const [line, text] of bundle.code.split("\n").entries()) {
+    for (let column = 0; column <= text.length; column++) {
+      const mapping = map.findEntry(line, column);
 
-  map.mappings.split(";").forEach((generated, generatedLine) => {
-    let generatedColumn = 0;
+      // findEntry falls back to the closest preceding mapping, only the exact ones count
+      if (!("originalSource" in mapping) || !mapping.originalSource) continue;
+      if (mapping.generatedLine !== line || mapping.generatedColumn !== column) continue;
 
-    for (const segment of generated.split(",")) {
-      if (!segment) continue;
-      const fields = decodeSegment(segment);
-      generatedColumn += fields[0]!;
-      if (fields.length < 4) continue;
-      sourceIndex += fields[1]!;
-      sourceLine += fields[2]!;
+      const { originalSource, originalLine } = mapping;
+      if (originalSource.includes("node_modules")) continue;
+      if (ignored.get(originalSource)?.has(originalLine)) continue;
 
-      const sourcePath = sourcePaths[sourceIndex]!;
-      if (sourcePath.includes("node_modules")) continue;
-      if (ignored[sourceIndex]!.has(sourceLine + 1)) continue;
-
-      const key = `${sourcePath}:${sourceLine + 1}`;
-      const executed = bundle.executed[lineStarts[generatedLine]! + generatedColumn] === 1;
+      const key = `${originalSource.replace(/^(\.\.\/)+/, "")}:${originalLine + 1}`;
+      const executed = bundle.executed[lineStart + column] === 1;
       lines.set(key, (lines.get(key) ?? false) || executed);
     }
-  });
+    lineStart += text.length + 1;
+  }
+}
+
+if (lines.size === 0) {
+  console.error("No E2E coverage collected");
+  process.exit(1);
 }
 
 const uncovered = [...lines].filter(([, executed]) => !executed).map(([key]) => key);
