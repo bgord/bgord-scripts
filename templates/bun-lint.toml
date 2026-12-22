@@ -45,6 +45,7 @@ pedantic = "error"
 "@typescript-eslint/no-unsafe-type-assertion" = "off"
 "no-new" = "off"
 "no-underscore-dangle" = "off"
+"no-useless-return" = "off"
 "promise/always-return" = "off"
 "react-hooks/capitalized-calls" = "off"
 "react-hooks/exhaustive-effect-dependencies" = "off"
@@ -154,6 +155,7 @@ pedantic = "error"
 "yoda" = "error"
 
 # Correctness
+"no-empty" = ["error", { allowEmptyCatch = true }]
 "@typescript-eslint/no-misused-promises" = ["error", { checksVoidReturn = false }]
 "@typescript-eslint/switch-exhaustiveness-check" = ["error", { considerDefaultExhaustiveForUnions = true }]
 "@typescript-eslint/return-await" = ["error", "error-handling-correctness-only"]
