@@ -1,27 +1,18 @@
 import path from "node:path";
-import { API } from "typescript/async";
+import { API, formatDiagnostics } from "typescript/async";
 
-const api = new API();
+await using api = new API();
 const snapshot = await api.createSnapshot({ openProjects: [path.resolve("tsconfig.json")] });
 
-let count = 0;
+const suggestions = await Promise.all(
+  snapshot.getProjects().map((project) => project.program.getSuggestionDiagnostics()),
+);
+const deprecations = suggestions
+  .flat()
+  .filter((suggestion) => suggestion.reportsDeprecated && suggestion.fileName);
 
-for (const project of snapshot.getProjects()) {
-  for (const diagnostic of await project.program.getSuggestionDiagnostics()) {
-    if (!diagnostic.reportsDeprecated || !diagnostic.fileName) continue;
-
-    const content = await Bun.file(diagnostic.fileName).text();
-    const lines = content.slice(0, diagnostic.pos).split("\n");
-    const location = `${path.relative(process.cwd(), diagnostic.fileName)}:${lines.length}:${lines.at(-1)!.length + 1}`;
-
-    console.log(`${location} ${diagnostic.text}`);
-    count++;
-  }
-}
-
-await api.close();
-
-if (count > 0) {
-  console.log(`Found ${count} deprecated usage(s)`);
-  process.exit(1);
+if (deprecations.length > 0) {
+  console.log(formatDiagnostics(deprecations, api));
+  console.log(`Found ${deprecations.length} deprecated usage(s)`);
+  process.exitCode = 1;
 }
