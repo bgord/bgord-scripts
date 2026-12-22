@@ -15,8 +15,7 @@
     "@fullhuman/postcss-purgecss",
     "fallow",
     "hono",
-    "valibot",
-    "publint"
+    "valibot"
   ],
   "ignoreBinaries": ["clamscan"],
   "entry": [

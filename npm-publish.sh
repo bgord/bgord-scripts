@@ -59,6 +59,13 @@ step_start "Build package"
 bun run build
 step_end "Build package"
 
+step_start "Package entries"
+jq -r '[.main, .types, .exports, .bin] | .. | strings' package.json | sort -u | while read -r ENTRY
+do
+  test -f "$ENTRY" || { error "Missing package entry: $ENTRY"; exit 1; }
+done
+step_end "Package entries"
+
 step_start "Version bump: $VERSION_CHANGE"
 npm version "$VERSION_CHANGE"
 step_end "Version bump: $VERSION_CHANGE"
