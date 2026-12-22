@@ -13,7 +13,6 @@
     "@bgord/design",
     "@bgord/tools",
     "@fullhuman/postcss-purgecss",
-    "@happy-dom/global-registrator",
     "fallow",
     "fallow-type-aware",
     "hono",

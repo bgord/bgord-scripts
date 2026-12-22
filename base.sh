@@ -196,6 +196,24 @@ function set_node_timezone_to_utc {
   export TZ=UTC
 }
 
+function uses_happy_dom {
+  jq -e '.devDependencies["happy-dom"]' package.json >/dev/null
+}
+
+function set_test_options {
+  TEST_OPTIONS=()
+
+  if test -f "tests/_setup.ts"
+  then
+    TEST_OPTIONS+=(--preload ./tests/_setup.ts)
+  fi
+
+  if uses_happy_dom
+  then
+    TEST_OPTIONS+=(--environment=happy-dom)
+  fi
+}
+
 function ensure_web_set_up {
   if ! test -f "web/entry-client.tsx"
   then

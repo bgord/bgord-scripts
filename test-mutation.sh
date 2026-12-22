@@ -12,6 +12,11 @@ then
   export BUN_OPTIONS="--config=bgord-scripts/templates/bunfig-test-setup.toml"
 fi
 
+if uses_happy_dom
+then
+  export BUN_OPTIONS="$BUN_OPTIONS --environment=happy-dom"
+fi
+
 step_start "Test mutation"
 if test -f "tests/mutation-verdicts.json"
 then
