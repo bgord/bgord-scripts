@@ -12,7 +12,7 @@ step_start "Build info generate"
 
 TIMESTAMP="$(date +%s)000"
 VERSION="v$(jq -re '.version' package.json)"
-SIZE_SERVER=$(jq -e '.outputs["./index.js"].bytes' meta.json)
+SIZE_SERVER=$(wc -c < output/server | tr -d ' ')
 SIZE_WEB_JS=0
 SIZE_WEB_CSS=0
 

@@ -140,7 +140,7 @@ jobs:
           - name: Check dead code
             run: ./bgord-scripts/check-dead-code.sh
           - name: Test
-            run: ./bgord-scripts/test.sh
+            run: ./bgord-scripts/test.sh --aot
           - name: Check boundaries
             run: ./bgord-scripts/check-boundaries.sh
           - name: Check engines
