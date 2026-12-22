@@ -14,11 +14,9 @@
     "@bgord/tools",
     "@fullhuman/postcss-purgecss",
     "fallow",
-    "fallow-type-aware",
     "hono",
     "valibot",
-    "publint",
-    "drizzle-kit"
+    "publint"
   ],
   "ignoreBinaries": ["clamscan"],
   "entry": [
