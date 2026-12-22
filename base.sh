@@ -20,6 +20,7 @@ CURRENT_TIME=$(date +%F-%H-%M-%S)
 CURRENT_TIMESTAMP=$(date +%s)
 
 BUN_FMT_IGNORE=(
+  --ignore-pattern="**/.fallow/**"
   --ignore-pattern="fallow-viz.html"
   --ignore-pattern="**/static/**"
   --ignore-pattern="**/build/**"

@@ -1,3 +1,22 @@
 {
-  "printWidth": 110
+  "printWidth": 110,
+  "sortImports": {
+    "groups": [
+      "bun",
+      "builtin",
+      "external",
+      "alias",
+      "alias-deep",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "unknown"
+    ],
+    "customGroups": [
+      { "groupName": "bun", "elementNamePattern": ["bun", "bun:*"] },
+      { "groupName": "alias", "elementNamePattern": ["+*"] },
+      { "groupName": "alias-deep", "elementNamePattern": ["+*/**"] }
+    ],
+    "newlinesBetween": false,
+    "partitionByNewline": true
+  }
 }
