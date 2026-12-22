@@ -7,6 +7,8 @@ pre-push:
       run: ./bgord-scripts/typecheck.sh
     check-dead-code:
       run: ./bgord-scripts/check-dead-code.sh
+    check-deprecated:
+      run: ./bgord-scripts/check-deprecated.sh
     test:
       run: ./bgord-scripts/test.sh
     check-drift:

@@ -144,6 +144,8 @@ jobs:
       - parallel:
           - name: Typecheck
             run: ./bgord-scripts/typecheck.sh
+          - name: Check deprecated
+            run: ./bgord-scripts/check-deprecated.sh
           - name: Check dead code
             run: ./bgord-scripts/check-dead-code.sh
           - name: Test
