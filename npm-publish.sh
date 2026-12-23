@@ -44,6 +44,7 @@ press_enter_to_continue
 step_end "Audit"
 
 step_start "Sync status"
+git fetch origin master
 LOCAL_SHA=$(git rev-parse master)
 REMOTE_SHA=$(git rev-parse origin/master)
 
