@@ -34,7 +34,7 @@ pre-commit:
       glob: "*.{sh}"
       run: ./bgord-scripts/check-shell.sh
     check-code:
-      run: ./bgord-scripts/check-code.sh
+      run: ./bgord-scripts/check-code.sh --fix
       stage_fixed: true
     check-secrets-staged:
       run: ./bgord-scripts/check-secrets-staged.sh

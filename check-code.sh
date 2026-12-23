@@ -7,6 +7,6 @@ step_start "Check code"
 bun --config=bgord-scripts/templates/bun-lint.toml lint \
     --no-script \
     --no-error-on-unmatched-pattern \
-    --fix \
+    "$@" \
     .
 step_end "Check code"
