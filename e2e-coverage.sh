@@ -11,9 +11,9 @@ export E2E_COVERAGE_RAW_DIR="reports/e2e-coverage-raw"
 rm -rf "$E2E_COVERAGE_RAW_DIR"
 mkdir -p "$E2E_COVERAGE_RAW_DIR"
 
+playwright_install
+
 step_start "E2E coverage run"
-export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
-bunx --bun playwright install chromium
 E2E_EXIT_CODE=0
 bunx --bun playwright test --config infra/e2e/playwright.config.ts --reporter list --timeout 20000 "$@" || E2E_EXIT_CODE=$?
 step_end "E2E coverage run"

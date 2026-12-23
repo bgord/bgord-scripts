@@ -226,6 +226,13 @@ function ensure_e2e_set_up {
   fi
 }
 
+function playwright_install {
+  step_start "Playwright install"
+  export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
+  bunx --bun playwright install chromium
+  step_end "Playwright install"
+}
+
 function public_artifacts_remove {
   step_start "Remove public artifacts"
   rm -f public/*.js
