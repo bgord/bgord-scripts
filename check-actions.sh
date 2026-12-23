@@ -3,11 +3,7 @@
 source bgord-scripts/base.sh
 setup_base_config
 
-if ! test -d ".github/workflows"
-then
-  info "Workflows not available"
-  exit 0
-fi
+ensure_workflows_set_up
 
 step_start "Check actions"
 

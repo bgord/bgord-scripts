@@ -210,6 +210,22 @@ function ensure_drizzle_set_up {
   fi
 }
 
+function ensure_workflows_set_up {
+  if ! test -d ".github/workflows"
+  then
+    info "Workflows not set up"
+    exit 0
+  fi
+}
+
+function ensure_e2e_set_up {
+  if ! test -d "infra/e2e"
+  then
+    info "E2E tests not set up"
+    exit 0
+  fi
+}
+
 function public_artifacts_remove {
   step_start "Remove public artifacts"
   rm -f public/*.js
