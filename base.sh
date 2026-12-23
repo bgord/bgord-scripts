@@ -17,7 +17,6 @@ NC="\033[0m"
 PROJECT_NAME=$(basename $(git rev-parse --show-toplevel 2>/dev/null) 2>/dev/null || echo "not-in-git")
 
 CURRENT_TIME=$(date +%F-%H-%M-%S)
-CURRENT_TIMESTAMP=$(date +%s)
 
 BUN_FMT_IGNORE=(
   --ignore-pattern="**/.fallow/**"
@@ -52,10 +51,6 @@ function success {
 function error {
   local MESSAGE=$1
   echo -e "$RED  [error]$NC   $MESSAGE"
-}
-
-function new_line {
-  echo -e ""
 }
 
 horizontal_line() {
@@ -172,24 +167,6 @@ function check_if_linux_or_macos {
 function press_enter_to_continue {
   read -r -s -p "Press enter to continue..."
   echo -e ""
-}
-
-function validate_pascal_case {
-  local VALUE="$1"
-
-  if expr "$VALUE" : '^[A-Z][a-z]\{1,\}\([A-Z][a-z]\{1,\}\)*$' >/dev/null; then
-    success "Correct PascalCase: $VALUE"
-  else
-    error "Invalid PascalCase: $VALUE"
-    exit 1
-  fi
-}
-
-function pascal_case_to_kebab_case {
-  local PASCAL_CASE_VALUE="$1"
-  local KEBAB_CASE_VALUE=$(echo "$PASCAL_CASE_VALUE" | sed 's/\([a-z0-9]\)\([A-Z]\)/\1-\2/g' | tr '[:upper:]' '[:lower:]')
-
-  echo "$KEBAB_CASE_VALUE"
 }
 
 function set_node_timezone_to_utc {

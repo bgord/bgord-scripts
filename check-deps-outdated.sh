@@ -5,20 +5,12 @@ setup_base_config
 
 step_start "Deps outdated"
 outdated=$(bun outdated)
-
-has_outdated_dependencies=false
-
-if grep -q 'Package.*Current.*Update.*Latest' <<< "$outdated"; then
-  has_outdated_dependencies=true
-fi
-
 echo "$outdated"
 
-if [ "$has_outdated_dependencies" = true ]; then
+if grep -q 'Package.*Current.*Update.*Latest' <<< "$outdated"; then
   error "There are outdated deps."
   exit 1
-else
-  success "All deps are up-to-date."
-  exit 0
 fi
+
+success "All deps are up-to-date."
 step_end "Deps outdated"
