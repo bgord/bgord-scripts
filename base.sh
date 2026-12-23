@@ -14,7 +14,8 @@ GREEN="\033[1;32m"
 BLUE="\033[1;34m"
 NC="\033[0m"
 
-PROJECT_NAME=$(basename $(git rev-parse --show-toplevel 2>/dev/null) 2>/dev/null || echo "not-in-git")
+PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || echo "not-in-git")
+PROJECT_NAME=$(basename "$PROJECT_ROOT")
 
 CURRENT_TIME=$(date +%F-%H-%M-%S)
 
@@ -96,9 +97,9 @@ function check_if_directory_does_not_exist {
 }
 
 function check_if_package_installed {
-  PACKAGE=$1
+  local PACKAGE=$1
 
-  if test $(jq -r --arg pkg "$PACKAGE" '.devDependencies[$pkg]' package.json) == 'null'
+  if ! jq -e --arg pkg "$PACKAGE" '.devDependencies[$pkg]' package.json >/dev/null
   then
     error "$PACKAGE package not installed"
     exit 1
@@ -122,7 +123,7 @@ function check_if_binary_exists {
   local BINARY_NAME=$1
   local DISPLAY_NAME="${2:-$1}"
 
-  if test -x "$(command -v $BINARY_NAME)"
+  if test -x "$(command -v "$BINARY_NAME")"
   then
     success "$DISPLAY_NAME is installed"
   else
@@ -153,9 +154,10 @@ function allow_to_skip_within_5s {
 }
 
 function check_if_linux_or_macos {
-  local KERNEL_NAME=$(uname -s)
+  local KERNEL_NAME
+  KERNEL_NAME=$(uname -s)
 
-  if test $KERNEL_NAME == "Linux" || test $KERNEL_NAME == "Darwin"
+  if test "$KERNEL_NAME" == "Linux" || test "$KERNEL_NAME" == "Darwin"
   then
     success "Your host machine is either Linux or MacOS"
   else
