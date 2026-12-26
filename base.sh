@@ -17,7 +17,6 @@ NC="\033[0m"
 PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || echo "not-in-git")
 PROJECT_NAME=$(basename "$PROJECT_ROOT")
 
-CURRENT_TIME=$(date +%F-%H-%M-%S)
 
 BUN_FMT_IGNORE=(
   --ignore-pattern="**/.fallow/**"
