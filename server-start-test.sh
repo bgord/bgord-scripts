@@ -19,7 +19,14 @@ export NODE_ENV="test"
 info "Environment: test"
 
 ./bgord-scripts/db-reset.sh
-./bgord-scripts/db-seed-test.sh
+
+if test -d "infra/drizzle"
+then
+  step_start "DB seed test"
+  bun scripts/db-seed.ts
+  step_end "DB seed test"
+fi
+
 ./bgord-scripts/web-build-bun.sh
 
 step_start "Server start test"
